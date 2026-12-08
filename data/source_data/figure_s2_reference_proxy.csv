@@ -1,0 +1,17 @@
+calibration_policy,reference_scope,mean_type,geometry,passing_conditions,required_conditions,general_proxy_criterion_met
+all,class,arithmetic,frobenius,0,5,False
+all,class,log_euclidean,log_euclidean,0,5,False
+all,participant,arithmetic,frobenius,0,5,False
+all,participant,log_euclidean,log_euclidean,1,5,False
+all,participant_class,arithmetic,frobenius,0,5,False
+all,participant_class,log_euclidean,log_euclidean,1,5,False
+all,pooled,arithmetic,frobenius,0,5,False
+all,pooled,log_euclidean,log_euclidean,0,5,False
+unmarked,class,arithmetic,frobenius,0,5,False
+unmarked,class,log_euclidean,log_euclidean,0,5,False
+unmarked,participant,arithmetic,frobenius,0,5,False
+unmarked,participant,log_euclidean,log_euclidean,1,5,False
+unmarked,participant_class,arithmetic,frobenius,0,5,False
+unmarked,participant_class,log_euclidean,log_euclidean,1,5,False
+unmarked,pooled,arithmetic,frobenius,0,5,False
+unmarked,pooled,log_euclidean,log_euclidean,0,5,False

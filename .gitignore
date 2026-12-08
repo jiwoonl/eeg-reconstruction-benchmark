@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+data/raw/
+data/processed/
+data/cache/
+outputs/
+third_party/*/
+!third_party/patches/
+model_runs/**/checkpoint.pt
+checkpoints.zip
+external/

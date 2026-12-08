@@ -1,0 +1,11 @@
+dataset,severity,model,cohort_mean_pp
+physionet,moderate,ddpm_hdc,16.40740740740741
+physionet,moderate,mcfm_hdc,22.481481481481485
+physionet,moderate,saits,23.851851851851848
+physionet,moderate,spherical_spline,24.22222222222222
+physionet,moderate,zuna_1_1,22.055555555555557
+physionet,severe,ddpm_hdc,28.611111111111104
+physionet,severe,mcfm_hdc,32.09259259259259
+physionet,severe,saits,29.68518518518518
+physionet,severe,spherical_spline,28.000000000000004
+physionet,severe,zuna_1_1,28.333333333333332

@@ -1,0 +1,38 @@
+{
+  "repositories": [
+    {
+      "name": "SAITS",
+      "purpose": "Reference implementation for the self-attention time-series imputation comparator.",
+      "url": "https://github.com/WenjieDu/SAITS.git",
+      "commit": "660b87f19c1277065f314f24134f646229e89ca9",
+      "default_branch": "main",
+      "license": "MIT",
+      "default_clone": true,
+      "notes": "Pinned source for the SAITS comparator evaluated in the manuscript."
+    },
+    {
+      "name": "conditional-flow-matching",
+      "purpose": "Reference implementation for flow-matching losses and sampling conventions.",
+      "url": "https://github.com/atong01/conditional-flow-matching.git",
+      "commit": "cacd4dc8a5b6f50de63780e8f73754c9371f15db",
+      "default_branch": "main",
+      "license": "MIT",
+      "default_clone": true,
+      "notes": "Pinned source supporting the MCFM-HDC implementation."
+    },
+    {
+      "name": "ZUNA",
+      "purpose": "Pinned pretrained EEG channel-reconstruction comparator.",
+      "url": "https://github.com/Zyphra/zuna.git",
+      "commit": "e34f310c5fe6526b4e9f528d5a17bfe0384abc53",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "default_clone": false,
+      "notes": "ZUNA 1.1.2 with revision pinning and observed-only preprocessing/inverse scaling. Requires scripts/zuna_observed.py on PYTHONPATH.",
+      "patches": [
+        "third_party/patches/zuna_observed.patch",
+        "third_party/patches/zuna_hf_revision.patch"
+      ]
+    }
+  ]
+}

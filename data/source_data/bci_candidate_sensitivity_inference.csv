@@ -1,0 +1,17 @@
+outcome,selection_criterion,reference_criterion,severity,n_outer_participants,mean_difference,ci95_low,ci95_high,positive_participants,negative_participants,zero_participants,wilcoxon_p_two_sided,wilcoxon_q_bh
+excess_prediction_change_rate,missing_channel_mae,prediction_change,moderate,9,0.07857510288065843,0.03034979423868312,0.13130465534979424,8,1,0,0.01953125,0.026041666666666668
+excess_prediction_change_rate,missing_channel_mae,prediction_change,severe,9,0.06995884773662547,0.0266139403292181,0.1105999228395061,8,1,0,0.02734375,0.02734375
+excess_prediction_change_rate,frobenius_error,prediction_change,moderate,9,0.08757716049382716,0.04783629115226338,0.1309156378600823,9,0,0,0.00390625,0.015625
+excess_prediction_change_rate,frobenius_error,prediction_change,severe,9,0.07767489711934156,0.03587962962962962,0.12577803497942378,8,1,0,0.01171875,0.0234375
+balanced_accuracy_loss,missing_channel_mae,prediction_change,moderate,9,0.03819444444444439,0.007201646090534925,0.06841563786008228,7,2,0,0.078125,0.2578125
+balanced_accuracy_loss,missing_channel_mae,prediction_change,severe,9,0.010931069958847702,-0.029710005144032967,0.054140946502057585,4,5,0,0.91015625,0.91015625
+balanced_accuracy_loss,frobenius_error,prediction_change,moderate,9,0.03279320987654319,-0.00385802469135803,0.06931584362139916,7,2,0,0.12890625,0.2578125
+balanced_accuracy_loss,frobenius_error,prediction_change,severe,9,0.02559156378600821,-0.025848765432098755,0.08269032921810694,4,5,0,0.6796875,0.90625
+excess_clean_correct_to_wrong_rate,missing_channel_mae,prediction_change,moderate,9,0.055298353909465,0.02391975308641974,0.08963477366255142,7,2,0,0.01953125,0.0390625
+excess_clean_correct_to_wrong_rate,missing_channel_mae,prediction_change,severe,9,0.03768004115226338,0.006944444444444457,0.07047325102880658,7,2,0,0.07421875,0.09895833333333333
+excess_clean_correct_to_wrong_rate,frobenius_error,prediction_change,moderate,9,0.051183127572016436,0.021604938271604916,0.08320473251028804,7,2,0,0.01953125,0.0390625
+excess_clean_correct_to_wrong_rate,frobenius_error,prediction_change,severe,9,0.04526748971193415,0.0042438271604938425,0.09207818930041152,7,2,0,0.12890625,0.12890625
+difference_clean_wrong_to_correct_rate,missing_channel_mae,prediction_change,moderate,9,0.01710390946502058,0.0046296296296296354,0.03022119341563786,6,3,0,0.0625,0.0625
+difference_clean_wrong_to_correct_rate,missing_channel_mae,prediction_change,severe,9,0.026748971193415634,0.012731481481481484,0.04128086419753087,8,1,0,0.01171875,0.046875
+difference_clean_wrong_to_correct_rate,frobenius_error,prediction_change,moderate,9,0.018389917695473254,0.006430041152263382,0.03163580246913581,8,1,0,0.02734375,0.052083333333333336
+difference_clean_wrong_to_correct_rate,frobenius_error,prediction_change,severe,9,0.019675925925925923,0.005915637860082308,0.03497942386831275,8,1,0,0.0390625,0.052083333333333336

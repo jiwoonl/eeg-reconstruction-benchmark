@@ -1,0 +1,34 @@
+diff --git a/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_eval.py b/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_eval.py
+index 957d638..7a9a16a 100644
+--- a/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_eval.py
++++ b/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_eval.py
+@@ -1360,8 +1360,14 @@ def init_model(args: TrainArgs) -> ModelHandle:
+             # checkpoint / ema.pt loader in the else branch below.
+             # device selected above (cuda / mps / cpu)
+ 
++            hf_revision = os.environ.get("ZUNA_HF_REVISION")
++
+             def load_model_args_from_hf(repo_id: str, config_filename: str = "config.json") -> DecoderTransformerArgs:
+-                config_path = hf_hub_download(repo_id=repo_id, filename=config_filename)
++                config_path = hf_hub_download(
++                    repo_id=repo_id,
++                    filename=config_filename,
++                    revision=hf_revision,
++                )
+                 with open(config_path, "r") as f:
+                     cfig = json.load(f)
+                 return dataclass_from_dict(DecoderTransformerArgs, cfig["model"])
+@@ -1371,7 +1377,12 @@ def init_model(args: TrainArgs) -> ModelHandle:
+             CONFIG  = "config.json"
+ 
+             model_args = load_model_args_from_hf(REPO_ID, CONFIG)
+-            weights_path = hf_hub_download(repo_id=REPO_ID, filename=WEIGHTS, token=False)
++            weights_path = hf_hub_download(
++                repo_id=REPO_ID,
++                filename=WEIGHTS,
++                token=False,
++                revision=hf_revision,
++            )
+             sd_st_raw = safe_load(weights_path, device="cpu")
+ 
+             # Normalize: strip leading "model." if present

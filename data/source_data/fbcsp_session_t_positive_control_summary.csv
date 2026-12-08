@@ -1,0 +1,2 @@
+bootstrap_reps,chance_balanced_accuracy,ci95_high,ci95_low,mean_balanced_accuracy,n_participants,positive_participants_above_chance,status
+10000,0.25,0.7783915343915343,0.5706084656084657,0.6744179894179895,9,9,passed

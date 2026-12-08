@@ -1,0 +1,16 @@
+field,identifier,definition
+model,spherical_spline,Spherical-spline channel interpolation
+model,linear,Temporal linear interpolation
+model,spline,Temporal cubic-spline interpolation
+model,pchip,Piecewise cubic Hermite temporal interpolation
+model,csdi,Conditional score-based diffusion imputation
+model,ddpm_hdc,Hard-data-consistent denoising diffusion implementation
+model,mcfm_hdc,Hard-data-consistent conditional flow-matching implementation
+model,saits,Self-attention-based imputation for time series
+model,zuna_1_1,Frozen ZUNA 1.1 weights; observed-only preprocessing; released coordinate handling
+model,zuna_1_1_isotropic_fit,Observed-only ZUNA 1.1 with clamp-free isotropic coordinates
+severity,moderate,Three BCI or eight PhysioNet channels removed
+severity,severe,Six BCI or 16 PhysioNet channels removed
+training_contract,point_mask,Independent point-mask training
+training_contract,channel_mask,Complete-channel-mask training
+training_contract,released_channel_aware,Pretrained channel-aware weights; preprocessing protocol recorded separately

@@ -1,0 +1,9 @@
+severity,selection_criterion,selected_model,outer_folds
+moderate,frobenius_error,saits,11
+moderate,frobenius_error,spherical_spline,13
+moderate,missing_channel_mae,saits,24
+moderate,prediction_change,ddpm_hdc,24
+severe,frobenius_error,spherical_spline,24
+severe,missing_channel_mae,saits,24
+severe,prediction_change,spherical_spline,22
+severe,prediction_change,zuna_1_1,2

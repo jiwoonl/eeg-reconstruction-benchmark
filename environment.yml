@@ -1,0 +1,26 @@
+name: pnp-eeg-training
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - numpy==2.3.5
+      - pandas==3.0.1
+      - scipy==1.17.1
+      - scikit-learn==1.8.0
+      - scikit-learn-intelex==2025.11.0
+      - mne==1.11.0
+      - requests==2.32.5
+      - PyYAML==6.0.3
+      - torch==2.10.0+cu130
+      - torchaudio==2.10.0+cu130
+      - torchvision==0.25.0+cu130
+      - cupy-cuda13x==14.0.1
+      - linear-attention-transformer==0.19.1
+      - einops==0.8.2
+      - tqdm==4.67.3
+      - POT==0.9.6.post1
+      - huggingface-hub==1.15.0
+      - pyriemann==0.11

@@ -1,0 +1,76 @@
+diff --git a/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_data.py b/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_data.py
+index 4765d6b..890b022 100644
+--- a/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_data.py
++++ b/src/zuna/inference/AY2l/lingua/apps/AY2latent_bci/eeg_data.py
+@@ -355,6 +355,7 @@ class BCIDatasetArgs:
+ 
+     # v4 fields — used only by EEGDataset_v4 (.fif inference loader). Defaults are inference-friendly. #jm v4
+     use_v4: bool = False                                                                              #jm v4
++    v4_observed_only: bool = False
+     v4_highpass_hz: Optional[float] = None    # None = skip highpass filter                            #jm v4
+     v4_lowpass_hz: Optional[float] = None     # None = skip lowpass filter                             #jm v4
+     v4_notch_hz: Optional[List[float]] = None  # None = skip notch; pass [60] for single, [50,60,100] for multi  #jm v4
+@@ -1579,6 +1580,7 @@ class EEGDataset_v4(IterableDataset):  # sequential .fif inference loader
+         self.z_score_type          = args.z_score_type
+ 
+         # v4-specific
++        self.observed_only         = getattr(args, "v4_observed_only", False)
+         self.highpass_hz           = args.v4_highpass_hz
+         self.lowpass_hz            = args.v4_lowpass_hz
+         self.notch_hz              = args.v4_notch_hz
+@@ -1761,6 +1763,10 @@ class EEGDataset_v4(IterableDataset):  # sequential .fif inference loader
+         raw.pick("eeg")
+         if prof: _t = self._tick("pick", _t)
+ 
++        if self.observed_only:
++            from zuna_observed import sanitize_raw
++            sanitize_raw(raw, fif_path, self.mask_dir)
++
+         # Apply named montage only as a FALLBACK when the file lacks positions.
+         if self.montage is not None:
+             _pre_locs = np.array([ch["loc"][:3] for ch in raw.info["chs"]])
+@@ -2052,23 +2058,36 @@ class EEGDataset_v4(IterableDataset):  # sequential .fif inference loader
+                 data_np = data_full[:, seg_start:seg_end].copy()
+                 if prof: _t = self._tick("slice", _t)
+ 
++                if self.observed_only:
++                    from zuna_observed import normalize_segment
++                    if not self.do_avg_ref or self.z_score_type != "across_channel":
++                        raise ValueError("Observed-only protocol requires channel z-score and average reference")
++                    if self.flat_thresh is not None or self.noise_thresh is not None:
++                        raise ValueError("Observed-only protocol does not use heuristic masks")
++                    if self._external_mask is None:
++                        raise ValueError("Observed-only protocol requires an external mask")
++                    bad_2d = self._compute_bad_mask_2d(data_np, raw, seg_start, seg_samples // tf)
++                    data_np, seg_mean, seg_std, avg_ref_offset = normalize_segment(data_np, bad_2d)
++
+                 # 2. Average reference (per-segment) — buffer the offset so the
+                 # reconstructor can add it back when inverting the normalization.
+                 # Upsampled channels are zero-filled; exclude them from the mean so
+                 # the reference isn't diluted by the added zero rows.
+-                if self.do_avg_ref:
++                if self.do_avg_ref and not self.observed_only:
+                     if self._upsampled_ch_mask is not None and self._upsampled_ch_mask.any():
+                         _real = ~self._upsampled_ch_mask
+                         avg_ref_offset = data_np[_real].mean(axis=0)
+                     else:
+                         avg_ref_offset = data_np.mean(axis=0)         # (T_seg,)
+                     data_np = data_np - avg_ref_offset[None, :]
+-                else:
++                elif not self.observed_only:
+                     avg_ref_offset = np.zeros(data_np.shape[1], dtype=np.float32)
+                 if prof: _t = self._tick("avg_ref", _t)
+ 
+                 # 3. Per-segment z-score (matches V3 contract — model sees ~unit-variance input)
+-                if self.z_score_type == "across_channel":
++                if self.observed_only:
++                    pass
++                elif self.z_score_type == "across_channel":
+                     seg_mean = data_np.mean(axis=1, keepdims=True)    # (C, 1)
+                     seg_std  = data_np.std(axis=1, keepdims=True) + 1e-6
+                     data_np  = (data_np - seg_mean) / seg_std
+@@ -3481,4 +3500,3 @@ def create_dataloader_v2(args: BCIDatasetArgs, seed, rank, timeout=200):
+         in_order=False,
+         collate_fn=pack_chans_collate_fn
+     )
+-
